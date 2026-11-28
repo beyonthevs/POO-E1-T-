@@ -1,0 +1,1 @@
+memberSearchIndex = [{"p":"hospital.modelo.excepciones","c":"EspecialidadIncompatibleException","l":"EspecialidadIncompatibleException(String)","u":"%3Cinit%3E(java.lang.String)","k":"3"}];updateSearchResults();

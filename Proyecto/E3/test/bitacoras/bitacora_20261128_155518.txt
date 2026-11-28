@@ -1,0 +1,112 @@
+BITACORA DE SIMULACION HOSPITALARIA
+Hospital: Sistema Hospitalario UNAM
+Inicio: 28/11/2026 15:54:46
+Finalizacion: 28/11/2026 15:55:18
+
+ACONTECIMIENTOS REGISTRADOS:
+[15:54:46] Iniciando simulacion hospitalaria...
+[15:54:46] 4 medicos registrados.
+[15:54:46] 4 enfermeros registrados.
+[15:54:46] 12 pacientes registrados.
+[15:54:46] Personal de atencion medica activo: 8.
+[15:54:46] Paciente Lopez Ana asignado al Medico Carlos Garcia (General).
+[15:54:46] Paciente Diaz Luis asignado al Medico Carlos Garcia (General).
+[15:54:46] Paciente Rojas Marta asignado al Medico Carlos Garcia (General).
+[15:54:46] Paciente Gomez Pedro asignado al Medico Carlos Garcia (General).
+[15:54:46] Paciente Cruz Valeria asignado al Medico Miguel Ramirez (Cardiologia).
+[15:54:46] Paciente Nunez Hector asignado al Medico Miguel Ramirez (Cardiologia).
+[15:54:46] Paciente Vega Daniela asignado al Medico Miguel Ramirez (Cardiologia).
+[15:54:46] Paciente Flores Mateo asignado al Medico Sofia Mendoza (Pediatria).
+[15:54:46] Paciente Ortiz Camila asignado al Medico Sofia Mendoza (Pediatria).
+[15:54:46] Paciente Paredes Emiliano asignado al Medico Sofia Mendoza (Pediatria).
+[15:54:46] Paciente Reyes Javier asignado al Medico Luis Silva (Traumatologia).
+[15:54:46] Paciente Salazar Paola asignado al Medico Luis Silva (Traumatologia).
+[15:54:46] Elena Morales coordino guardia de Jorge Torres en turno Matutino.
+[15:54:46] Elena Morales coordino guardia de Lucia Herrera en turno Matutino.
+[15:54:46] Elena Morales coordino guardia de Diego Castro en turno Matutino.
+[15:54:47] Medico Luis Silva (Traumatologia) inicia consulta de Reyes Javier.
+[15:54:47] Medico Carlos Garcia (General) inicia consulta de Lopez Ana.
+[15:54:47] Medico Sofia Mendoza (Pediatria) inicia consulta de Flores Mateo.
+[15:54:48] Medico Miguel Ramirez (Cardiologia) inicia consulta de Cruz Valeria.
+[15:54:49] Medico Carlos Garcia finaliza consulta de Lopez Ana.
+[15:54:49] Lopez Ana requiere tratamiento (General).
+[15:54:50] Medico Sofia Mendoza finaliza consulta de Flores Mateo.
+[15:54:50] Flores Mateo requiere tratamiento (Pediatria).
+[15:54:50] Medico Luis Silva finaliza consulta de Reyes Javier.
+[15:54:50] Reyes Javier requiere tratamiento (Traumatologia).
+[15:54:50] Medico Miguel Ramirez finaliza consulta de Cruz Valeria.
+[15:54:50] Cruz Valeria requiere tratamiento (Cardiologia).
+[15:54:50] Medico Sofia Mendoza (Pediatria) inicia consulta de Ortiz Camila.
+[15:54:50] Medico Carlos Garcia (General) inicia consulta de Diaz Luis.
+[15:54:50] Enfermero Lucia Herrera (Pediatria) inicia tratamiento de Flores Mateo [1/3 activos].
+[15:54:50] Medico Luis Silva (Traumatologia) inicia consulta de Salazar Paola.
+[15:54:50] Enfermero Diego Castro (Traumatologia) inicia tratamiento de Reyes Javier [1/3 activos].
+[15:54:51] Enfermero Elena Morales (General) inicia tratamiento de Lopez Ana [1/3 activos].
+[15:54:51] Medico Miguel Ramirez (Cardiologia) inicia consulta de Nunez Hector.
+[15:54:51] Enfermero Jorge Torres (Cardiologia) inicia tratamiento de Cruz Valeria [1/3 activos].
+[15:54:52] Medico Sofia Mendoza finaliza consulta de Ortiz Camila.
+[15:54:52] Ortiz Camila requiere tratamiento (Pediatria).
+[15:54:53] Medico Luis Silva finaliza consulta de Salazar Paola.
+[15:54:53] Salazar Paola finaliza su atencion (sin requerir tratamiento).
+[15:54:53] Medico Carlos Garcia finaliza consulta de Diaz Luis.
+[15:54:53] Diaz Luis requiere tratamiento (General).
+[15:54:53] Enfermero Lucia Herrera (Pediatria) inicia tratamiento de Ortiz Camila [2/3 activos].
+[15:54:53] Medico Carlos Garcia (General) inicia consulta de Rojas Marta.
+[15:54:54] Medico Sofia Mendoza (Pediatria) inicia consulta de Paredes Emiliano.
+[15:54:54] Enfermero Elena Morales (General) inicia tratamiento de Diaz Luis [2/3 activos].
+[15:54:54] Medico Miguel Ramirez finaliza consulta de Nunez Hector.
+[15:54:54] Nunez Hector requiere tratamiento (Cardiologia).
+[15:54:55] Medico Miguel Ramirez (Cardiologia) inicia consulta de Vega Daniela.
+[15:54:55] Enfermero Jorge Torres (Cardiologia) inicia tratamiento de Nunez Hector [2/3 activos].
+[15:54:56] Medico Carlos Garcia finaliza consulta de Rojas Marta.
+[15:54:56] Rojas Marta requiere tratamiento (General).
+[15:54:56] Medico Sofia Mendoza finaliza consulta de Paredes Emiliano.
+[15:54:56] Paredes Emiliano requiere tratamiento (Pediatria).
+[15:54:57] Medico Carlos Garcia (General) inicia consulta de Gomez Pedro.
+[15:54:57] Enfermero Lucia Herrera (Pediatria) inicia tratamiento de Paredes Emiliano [3/3 activos].
+[15:54:57] Enfermero Elena Morales (General) inicia tratamiento de Rojas Marta [3/3 activos].
+[15:54:57] Supervision de Elena Morales [Enfermeria General]: Elena Morales (General: 3/3) | Jorge Torres (Cardiologia: 2/3) | Lucia Herrera (Pediatria: 3/3) | Diego Castro (Traumatologia: 1/3)
+[15:54:57] Medico Miguel Ramirez finaliza consulta de Vega Daniela.
+[15:54:57] Vega Daniela finaliza su atencion (sin requerir tratamiento).
+[15:54:59] Medico Carlos Garcia finaliza consulta de Gomez Pedro.
+[15:54:59] Gomez Pedro requiere tratamiento (General).
+[15:55:00] Aviso de capacidad: El enfermero Elena Morales ya atiende a 3 pacientes simultaneos. Gomez Pedro espera un lugar disponible.
+[15:55:05] Enfermero Elena Morales finaliza tratamiento de Lopez Ana.
+[15:55:05] Lopez Ana finaliza su atencion.
+[15:55:05] Enfermero Elena Morales (General) inicia tratamiento de Gomez Pedro [3/3 activos].
+[15:55:05] Enfermero Diego Castro finaliza tratamiento de Reyes Javier.
+[15:55:05] Reyes Javier finaliza su atencion.
+[15:55:06] Enfermero Jorge Torres finaliza tratamiento de Cruz Valeria.
+[15:55:06] Cruz Valeria finaliza su atencion.
+[15:55:06] Enfermero Lucia Herrera finaliza tratamiento de Flores Mateo.
+[15:55:06] Flores Mateo finaliza su atencion.
+[15:55:07] Enfermero Lucia Herrera finaliza tratamiento de Ortiz Camila.
+[15:55:07] Ortiz Camila finaliza su atencion.
+[15:55:09] Enfermero Elena Morales finaliza tratamiento de Diaz Luis.
+[15:55:09] Diaz Luis finaliza su atencion.
+[15:55:09] Supervision de Elena Morales [Enfermeria General]: Elena Morales (General: 2/3) | Jorge Torres (Cardiologia: 1/3) | Lucia Herrera (Pediatria: 1/3) | Diego Castro (Traumatologia: 0/3)
+[15:55:10] Enfermero Elena Morales finaliza tratamiento de Rojas Marta.
+[15:55:10] Rojas Marta finaliza su atencion.
+[15:55:10] Enfermero Jorge Torres finaliza tratamiento de Nunez Hector.
+[15:55:10] Nunez Hector finaliza su atencion.
+[15:55:12] Enfermero Lucia Herrera finaliza tratamiento de Paredes Emiliano.
+[15:55:12] Paredes Emiliano finaliza su atencion.
+[15:55:18] Enfermero Elena Morales finaliza tratamiento de Gomez Pedro.
+[15:55:18] Gomez Pedro finaliza su atencion.
+[15:55:18] Todos los pacientes han sido atendidos.
+[15:55:18] Simulacion finalizada.
+
+RESUMEN DE PACIENTES ATENDIDOS:
+- Lopez Ana | Paciente General (General) | Medico: Carlos Garcia | Enfermero: Elena Morales | Estado: ATENDIDO
+- Diaz Luis | Paciente General (General) | Medico: Carlos Garcia | Enfermero: Elena Morales | Estado: ATENDIDO
+- Rojas Marta | Paciente General (General) | Medico: Carlos Garcia | Enfermero: Elena Morales | Estado: ATENDIDO
+- Gomez Pedro | Paciente General (General) | Medico: Carlos Garcia | Enfermero: Elena Morales | Estado: ATENDIDO
+- Cruz Valeria | Paciente de Especialidad (Cardiologia) | Medico: Miguel Ramirez | Enfermero: Jorge Torres | Estado: ATENDIDO
+- Nunez Hector | Paciente de Especialidad (Cardiologia) | Medico: Miguel Ramirez | Enfermero: Jorge Torres | Estado: ATENDIDO
+- Vega Daniela | Paciente de Especialidad (Cardiologia) | Medico: Miguel Ramirez | Enfermero: No requirio tratamiento | Estado: ATENDIDO
+- Flores Mateo | Paciente de Especialidad (Pediatria) | Medico: Sofia Mendoza | Enfermero: Lucia Herrera | Estado: ATENDIDO
+- Ortiz Camila | Paciente de Especialidad (Pediatria) | Medico: Sofia Mendoza | Enfermero: Lucia Herrera | Estado: ATENDIDO
+- Paredes Emiliano | Paciente de Especialidad (Pediatria) | Medico: Sofia Mendoza | Enfermero: Lucia Herrera | Estado: ATENDIDO
+- Reyes Javier | Paciente de Especialidad (Traumatologia) | Medico: Luis Silva | Enfermero: Diego Castro | Estado: ATENDIDO
+- Salazar Paola | Paciente de Especialidad (Traumatologia) | Medico: Luis Silva | Enfermero: No requirio tratamiento | Estado: ATENDIDO
+Total de pacientes atendidos: 12/12

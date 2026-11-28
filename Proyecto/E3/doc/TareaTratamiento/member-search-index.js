@@ -1,0 +1,1 @@
+memberSearchIndex = [{"p":"hospital.modelo.simulacion","c":"TareaTratamiento","l":"run()"},{"p":"hospital.modelo.simulacion","c":"TareaTratamiento","l":"TareaTratamiento(Paciente, SimulacionHospitalaria)","u":"%3Cinit%3E(hospital.modelo.pacientes.Paciente,hospital.modelo.simulacion.SimulacionHospitalaria)","k":"3"}];updateSearchResults();

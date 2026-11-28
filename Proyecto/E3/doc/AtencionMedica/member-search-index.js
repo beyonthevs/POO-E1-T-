@@ -1,0 +1,1 @@
+memberSearchIndex = [{"p":"hospital.modelo.interfaces","c":"AtencionMedica","l":"darTratamiento(Paciente)","u":"darTratamiento(hospital.modelo.pacientes.Paciente)"},{"p":"hospital.modelo.interfaces","c":"AtencionMedica","l":"getDescripcionAtencion()"},{"p":"hospital.modelo.interfaces","c":"AtencionMedica","l":"verListaPacientes()"}];updateSearchResults();
