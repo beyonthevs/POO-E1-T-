@@ -1,0 +1,61 @@
+Clase VentanaHospital HeredaDe JFrame
+    Atributos:
+        Privado btnIniciar: JButton
+        Privado btnBitacora: JButton
+        Privado areaEventos: JTextArea
+        Privado lblEstado: JLabel
+        Privado lblProgreso: JLabel
+
+    Constructor(nombreHospital: Cadena)
+        LlamarConstructorPadre("Simulador de Sistema Hospitalario")
+        Configurar cierre al salir, tamano 760x520, centrada y BorderLayout
+
+        Crear panel superior con titulo nombreHospital y subtitulo "Simulacion de atencion de pacientes"
+        this.btnIniciar = nuevo JButton("Iniciar simulacion") con comando "INICIAR" y habilitado = Verdadero
+        this.btnBitacora = nuevo JButton("Generar bitacora") con comando "BITACORA" y habilitado = Falso
+        Agregar ambos botones al panel superior y colocarlo en la zona NORTE
+
+        this.areaEventos = nuevo JTextArea no editable, con salto de linea automatico y fuente monoespaciada
+        Colocar areaEventos dentro de un JScrollPane en la zona CENTRO
+
+        Crear panel inferior con BorderLayout:
+            this.lblEstado = nuevo JLabel("Estado: Listo para iniciar") a la izquierda
+            this.lblProgreso = nuevo JLabel("0/0 pacientes") a la derecha
+        Colocar panel inferior en la zona SUR
+    FinConstructor
+
+    Metodo setControlador(listener: ActionListener)
+        this.btnIniciar.agregarActionListener(listener)
+        this.btnBitacora.agregarActionListener(listener)
+    FinMetodo
+
+    Metodo agregarEvento(linea: Cadena)
+        this.areaEventos.anexar(linea + "\n")
+        this.areaEventos.moverCursorAlFinal()
+    FinMetodo
+
+    Metodo limpiarEventos()
+        this.areaEventos.establecerTexto("")
+    FinMetodo
+
+    Metodo actualizarEstado(texto: Cadena)
+        this.lblEstado.establecerTexto("Estado: " + texto)
+    FinMetodo
+
+    Metodo actualizarProgreso(atendidos: Entero, total: Entero)
+        this.lblProgreso.establecerTexto(atendidos + "/" + total + " pacientes")
+    FinMetodo
+
+    Metodo setBotonesHabilitados(iniciar: Booleano, bitacora: Booleano)
+        this.btnIniciar.establecerHabilitado(iniciar)
+        this.btnBitacora.establecerHabilitado(bitacora)
+    FinMetodo
+
+    Metodo mostrarInformacion(mensaje: Cadena)
+        Mostrar JOptionPane informativo con titulo "Informacion" y texto mensaje
+    FinMetodo
+
+    Metodo mostrarError(mensaje: Cadena)
+        Mostrar JOptionPane de error con titulo "Error" y texto mensaje
+    FinMetodo
+FinClase

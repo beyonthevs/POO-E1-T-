@@ -1,0 +1,69 @@
+Clase MedicoEspecialista HeredaDe Medico
+    Atributos:
+        Privado Final cedulaEspecialidad: Cadena
+        Privado hospitalCertificador: Cadena
+
+    Constructor(nombre: Cadena, cedula: Cadena, especialidad: Cadena,
+                cedulaEspecialidad: Cadena, hospitalCertificador: Cadena)
+        LlamarConstructorPadre(nombre, cedula, especialidad)
+        Si cedulaEspecialidad == Nulo O esVacio(eliminarEspacios(cedulaEspecialidad)) Entonces
+            this.cedulaEspecialidad = "Sin cedula de especialidad"
+        SiNo
+            this.cedulaEspecialidad = eliminarEspacios(cedulaEspecialidad)
+        FinSi
+
+        Si hospitalCertificador == Nulo O esVacio(eliminarEspacios(hospitalCertificador)) Entonces
+            this.hospitalCertificador = "Sin asignar"
+        SiNo
+            this.hospitalCertificador = eliminarEspacios(hospitalCertificador)
+        FinSi
+    FinConstructor
+
+    Metodo Sincronizado darConsulta(paciente: Paciente): Booleano
+        Si paciente == Nulo O getPacienteEnConsulta() != Nulo Entonces
+            Retornar Falso
+        FinSi
+        Si getPacienteAsignado(paciente) == Nulo O NO (paciente EsInstanciaDe PacienteEspecialidad) Entonces
+            Retornar Falso
+        FinSi
+        Si NO igualIgnorandoMayusculas(getEspecialidad(), paciente.getEspecialidadAtencion()) Entonces
+            Retornar Falso
+        FinSi
+        Si NO paciente.estaPendiente() Entonces
+            Retornar Falso
+        FinSi
+        setPacienteEnConsulta(paciente)
+        paciente.setEstado(Paciente.ESTADO_EN_CONSULTA)
+        Retornar Verdadero
+    FinMetodo
+
+    Metodo Sincronizado darTratamiento(paciente: Paciente): Booleano
+        Si paciente == Nulo O NO (paciente EsInstanciaDe PacienteEspecialidad) Entonces
+            Retornar Falso
+        FinSi
+        Si NO igualIgnorandoMayusculas(getEspecialidad(), paciente.getEspecialidadAtencion()) Entonces
+            Retornar Falso
+        FinSi
+        Retornar LlamarMetodoPadre darTratamiento(paciente)
+    FinMetodo
+
+    Metodo emitirDictamenEspecializado(paciente: PacienteEspecialidad, diagnostico: Cadena): Cadena
+        Si paciente == Nulo O getPacienteAsignado(paciente) == Nulo Entonces
+            Retornar ""
+        FinSi
+        paciente.setDiagnosticoPrevio(diagnostico)
+        Retornar "Dictamen de " + getEspecialidad() + " por " + getNombre() + " para " + paciente.getNombre() + ": " + diagnostico
+    FinMetodo
+
+    Metodo getCedulaEspecialidad(): Cadena
+        Retornar this.cedulaEspecialidad
+    FinMetodo
+
+    Metodo getHospitalCertificador(): Cadena
+        Retornar this.hospitalCertificador
+    FinMetodo
+
+    Metodo getDescripcionAtencion(): Cadena
+        Retornar "Especialidad en " + getEspecialidad() + " (" + this.hospitalCertificador + ")"
+    FinMetodo
+FinClase

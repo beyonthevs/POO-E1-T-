@@ -1,0 +1,35 @@
+Clase PacienteGeneral HeredaDe Paciente
+    Atributos:
+        Privado clinicaProcedencia: Cadena
+
+    Constructor(nombre: Cadena, clinicaProcedencia: Cadena, requiereTratamiento: Booleano)
+        LlamarConstructorPadre(nombre, "General", requiereTratamiento)
+        Si clinicaProcedencia == Nulo O esVacio(eliminarEspacios(clinicaProcedencia)) Entonces
+            this.clinicaProcedencia = "Sin asignar"
+        SiNo
+            this.clinicaProcedencia = eliminarEspacios(clinicaProcedencia)
+        FinSi
+    FinConstructor
+
+    Metodo solicitarConsulta(medico: Medico): Booleano
+        Si medico == Nulo O NO (medico EsInstanciaDe MedicoGeneral) Entonces
+            Retornar Falso
+        FinSi
+        Si NO estaPendiente() O medico.getPacienteAsignado(this) == Nulo Entonces
+            Retornar Falso
+        FinSi
+        Retornar medico.darConsulta(this)
+    FinMetodo
+
+    Metodo obtenerFichaGeneral(): Cadena
+        Retornar "Ficha General: " + getNombre() + " | Clinica: " + this.clinicaProcedencia
+    FinMetodo
+
+    Metodo getClinicaProcedencia(): Cadena
+        Retornar this.clinicaProcedencia
+    FinMetodo
+
+    Metodo getTipoPaciente(): Cadena
+        Retornar "Paciente General"
+    FinMetodo
+FinClase

@@ -1,0 +1,142 @@
+Clase Sistema
+    Atributos:
+        Privado nombreHospital: Cadena
+        Privado medicos: Lista de Medico
+        Privado enfermeros: Lista de Enfermero
+        Privado pacientes: Lista de Paciente
+
+    Constructor(nombreHospital: Cadena)
+        Si nombreHospital == Nulo O esVacio(eliminarEspacios(nombreHospital)) Entonces
+            this.nombreHospital = "Hospital UNAM"
+        SiNo
+            this.nombreHospital = eliminarEspacios(nombreHospital)
+        FinSi
+        this.medicos = nueva Lista()
+        this.enfermeros = nueva Lista()
+        this.pacientes = nueva Lista()
+    FinConstructor
+
+    Metodo Sincronizado registroMedico(medico: Medico): Booleano
+        Si medico == Nulo O buscarMedico(medico.getCedula()) != Nulo Entonces
+            Retornar Falso
+        FinSi
+        agregar(this.medicos, medico)
+        Retornar Verdadero
+    FinMetodo
+
+    Metodo Sincronizado registroEnfermero(enfermero: Enfermero): Booleano
+        Si enfermero == Nulo O buscarEnfermero(enfermero.getCedula()) != Nulo Entonces
+            Retornar Falso
+        FinSi
+        agregar(this.enfermeros, enfermero)
+        Retornar Verdadero
+    FinMetodo
+
+    Metodo Sincronizado registroPaciente(paciente: Paciente): Booleano
+        Si paciente == Nulo O buscarPaciente(paciente.getNombre()) != Nulo Entonces
+            Retornar Falso
+        FinSi
+        agregar(this.pacientes, paciente)
+        Retornar Verdadero
+    FinMetodo
+
+    Metodo Sincronizado asignarPaciente(paciente: Paciente, medico: Medico) Lanza EspecialidadIncompatibleException, CapacidadMaximaException
+        Si paciente == Nulo O medico == Nulo Entonces
+            Retornar
+        FinSi
+        Si paciente EsInstanciaDe PacienteGeneral Y NO (medico EsInstanciaDe MedicoGeneral) Entonces
+            Lanzar nueva EspecialidadIncompatibleException(
+                "El paciente general " + paciente.getNombre()
+                + " solo puede asignarse a un medico general.")
+        FinSi
+        Si paciente EsInstanciaDe PacienteEspecialidad Y NO (medico EsInstanciaDe MedicoEspecialista) Entonces
+            Lanzar nueva EspecialidadIncompatibleException(
+                "El paciente de especialidad " + paciente.getNombre()
+                + " solo puede asignarse a un medico especialista.")
+        FinSi
+        medico.agregarPaciente(paciente)
+    FinMetodo
+
+    Metodo Sincronizado asignarPaciente(paciente: Paciente, enfermero: Enfermero) Lanza EspecialidadIncompatibleException, CapacidadMaximaException
+        Si paciente == Nulo O enfermero == Nulo Entonces
+            Retornar
+        FinSi
+        Si enfermero EsInstanciaDe EnfermeroEspecialista Y paciente EsInstanciaDe PacienteGeneral Entonces
+            Lanzar nueva EspecialidadIncompatibleException(
+                "El enfermero especialista " + enfermero.getNombre()
+                + " no atiende pacientes generales.")
+        FinSi
+        enfermero.agregarPaciente(paciente)
+    FinMetodo
+
+    Metodo Sincronizado buscarMedico(cedula: Cadena): Medico
+        Si cedula == Nulo Entonces
+            Retornar Nulo
+        FinSi
+        Para i Desde 0 Hasta longitud(this.medicos) - 1 Hacer
+            Si igualIgnorandoMayusculas(this.medicos[i].getCedula(), eliminarEspacios(cedula)) Entonces
+                Retornar this.medicos[i]
+            FinSi
+        FinPara
+        Retornar Nulo
+    FinMetodo
+
+    Metodo Sincronizado buscarEnfermero(cedula: Cadena): Enfermero
+        Si cedula == Nulo Entonces
+            Retornar Nulo
+        FinSi
+        Para i Desde 0 Hasta longitud(this.enfermeros) - 1 Hacer
+            Si igualIgnorandoMayusculas(this.enfermeros[i].getCedula(), eliminarEspacios(cedula)) Entonces
+                Retornar this.enfermeros[i]
+            FinSi
+        FinPara
+        Retornar Nulo
+    FinMetodo
+
+    Metodo Sincronizado buscarPaciente(nombre: Cadena): Paciente
+        Si nombre == Nulo Entonces
+            Retornar Nulo
+        FinSi
+        Para i Desde 0 Hasta longitud(this.pacientes) - 1 Hacer
+            Si igualIgnorandoMayusculas(this.pacientes[i].getNombre(), eliminarEspacios(nombre)) Entonces
+                Retornar this.pacientes[i]
+            FinSi
+        FinPara
+        Retornar Nulo
+    FinMetodo
+
+    Metodo Sincronizado getPersonalAtencion(): Lista de hospital.modelo.interfaces.AtencionMedica
+        lista = nueva Lista()
+        agregarTodos(lista, this.medicos)
+        agregarTodos(lista, this.enfermeros)
+        Retornar lista
+    FinMetodo
+
+    Metodo getNombreHospital(): Cadena
+        Retornar this.nombreHospital
+    FinMetodo
+
+    Metodo Sincronizado getNoMedicos(): Entero
+        Retornar longitud(this.medicos)
+    FinMetodo
+
+    Metodo Sincronizado getNoEnfermeros(): Entero
+        Retornar longitud(this.enfermeros)
+    FinMetodo
+
+    Metodo Sincronizado getNoPacientes(): Entero
+        Retornar longitud(this.pacientes)
+    FinMetodo
+
+    Metodo Sincronizado getMedicos(): Lista de Medico
+        Retornar nueva Lista(this.medicos)
+    FinMetodo
+
+    Metodo Sincronizado getEnfermeros(): Lista de Enfermero
+        Retornar nueva Lista(this.enfermeros)
+    FinMetodo
+
+    Metodo Sincronizado getPacientes(): Lista de Paciente
+        Retornar nueva Lista(this.pacientes)
+    FinMetodo
+FinClase

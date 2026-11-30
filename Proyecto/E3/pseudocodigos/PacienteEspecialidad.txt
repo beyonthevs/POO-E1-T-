@@ -1,0 +1,66 @@
+Clase PacienteEspecialidad HeredaDe Paciente
+    Atributos:
+        Privado diagnosticoPrevio: Cadena
+        Privado nivelPrioridad: Entero
+
+    Constructor(nombre: Cadena, especialidadAtencion: Cadena,
+                diagnosticoPrevio: Cadena, nivelPrioridad: Entero,
+                requiereTratamiento: Booleano)
+        LlamarConstructorPadre(nombre, especialidadAtencion, requiereTratamiento)
+        Si diagnosticoPrevio == Nulo O esVacio(eliminarEspacios(diagnosticoPrevio)) Entonces
+            this.diagnosticoPrevio = "Sin diagnostico previo"
+        SiNo
+            this.diagnosticoPrevio = eliminarEspacios(diagnosticoPrevio)
+        FinSi
+
+        Si nivelPrioridad < 1 O nivelPrioridad > 3 Entonces
+            this.nivelPrioridad = 1
+        SiNo
+            this.nivelPrioridad = nivelPrioridad
+        FinSi
+    FinConstructor
+
+    Metodo solicitarConsulta(medico: Medico): Booleano
+        Si medico == Nulo O NO (medico EsInstanciaDe MedicoEspecialista) Entonces
+            Retornar Falso
+        FinSi
+        Si NO igualIgnorandoMayusculas(getEspecialidadAtencion(), medico.getEspecialidad()) Entonces
+            Retornar Falso
+        FinSi
+        Si NO estaPendiente() O medico.getPacienteAsignado(this) == Nulo Entonces
+            Retornar Falso
+        FinSi
+        Retornar medico.darConsulta(this)
+    FinMetodo
+
+    Metodo obtenerResumenClinico(): Cadena
+        Si this.nivelPrioridad == 1 Entonces
+            etiqueta = "Urgente"
+        SiNo
+            Si this.nivelPrioridad == 2 Entonces
+                etiqueta = "Prioritaria"
+            SiNo
+                etiqueta = "Ordinaria"
+            FinSi
+        FinSi
+        Retornar getNombre() + " (" + getEspecialidadAtencion() + ") - Prioridad: " + etiqueta + " - Diagnostico: " + this.diagnosticoPrevio
+    FinMetodo
+
+    Metodo getDiagnosticoPrevio(): Cadena
+        Retornar this.diagnosticoPrevio
+    FinMetodo
+
+    Metodo setDiagnosticoPrevio(diagnosticoPrevio: Cadena)
+        Si diagnosticoPrevio != Nulo Y NO esVacio(eliminarEspacios(diagnosticoPrevio)) Entonces
+            this.diagnosticoPrevio = eliminarEspacios(diagnosticoPrevio)
+        FinSi
+    FinMetodo
+
+    Metodo getNivelPrioridad(): Entero
+        Retornar this.nivelPrioridad
+    FinMetodo
+
+    Metodo getTipoPaciente(): Cadena
+        Retornar "Paciente de Especialidad"
+    FinMetodo
+FinClase

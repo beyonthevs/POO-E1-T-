@@ -1,0 +1,58 @@
+Clase JefeEnfermeria HeredaDe Enfermero
+    Atributos:
+        Privado departamentoCoordinado: Cadena
+        Privado enfermerosBajoMando: Entero
+
+    Constructor(nombre: Cadena, cedula: Cadena, especialidad: Cadena,
+                departamentoCoordinado: Cadena, enfermerosBajoMando: Entero)
+        LlamarConstructorPadre(nombre, cedula, especialidad)
+        Si departamentoCoordinado == Nulo O esVacio(eliminarEspacios(departamentoCoordinado)) Entonces
+            this.departamentoCoordinado = "Sin asignar"
+        SiNo
+            this.departamentoCoordinado = eliminarEspacios(departamentoCoordinado)
+        FinSi
+
+        Si enfermerosBajoMando < 0 Entonces
+            this.enfermerosBajoMando = 0
+        SiNo
+            this.enfermerosBajoMando = enfermerosBajoMando
+        FinSi
+    FinConstructor
+
+    Metodo supervisarPersonal(listaEnfermeros: Lista de Enfermero): Cadena
+        Si listaEnfermeros == Nulo O estaVacia(listaEnfermeros) Entonces
+            Retornar "Supervision (" + getNombre() + "): sin enfermeros registrados."
+        FinSi
+
+        reporte = "Supervision de " + getNombre() + " [" + this.departamentoCoordinado + "]: "
+        Para i Desde 0 Hasta longitud(listaEnfermeros) - 1 Hacer
+            e = listaEnfermeros[i]
+            Si e != Nulo Entonces
+                reporte = reporte + e.getNombre() + " (" + e.getEspecialidad() + ": " + e.getNoPacientes() + "/" + Enfermero.CAPACIDAD_MAXIMA_PACIENTES + ")"
+                Si i < longitud(listaEnfermeros) - 1 Entonces
+                    reporte = reporte + " | "
+                FinSi
+            FinSi
+        FinPara
+        Retornar reporte
+    FinMetodo
+
+    Metodo coordinarGuardia(enfermero: Enfermero, turno: Cadena): Cadena
+        Si enfermero == Nulo O turno == Nulo O esVacio(eliminarEspacios(turno)) Entonces
+            Retornar ""
+        FinSi
+        Retornar getNombre() + " coordino guardia de " + enfermero.getNombre() + " en turno " + eliminarEspacios(turno) + "."
+    FinMetodo
+
+    Metodo getDepartamentoCoordinado(): Cadena
+        Retornar this.departamentoCoordinado
+    FinMetodo
+
+    Metodo getEnfermerosBajoMando(): Entero
+        Retornar this.enfermerosBajoMando
+    FinMetodo
+
+    Metodo getDescripcionAtencion(): Cadena
+        Retornar "Jefatura de Enfermeria - Depto: " + this.departamentoCoordinado
+    FinMetodo
+FinClase

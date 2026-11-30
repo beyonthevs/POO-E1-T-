@@ -1,0 +1,54 @@
+Clase TareaTratamiento Implementa Runnable
+    Atributos:
+        Privado paciente: Paciente
+        Privado simulacion: SimulacionHospitalaria
+        Privado random: Random
+
+    Constructor(paciente: Paciente, simulacion: SimulacionHospitalaria)
+        this.paciente = paciente
+        this.simulacion = simulacion
+        this.random = nuevo Random()
+    FinConstructor
+
+    Metodo run()
+        Intentar
+            traslado = 700 + random.siguienteEntero(500)
+            dormirHilo(traslado)
+        Capturar InterruptedException
+            this.simulacion.registrarInterrupcion(
+                "Interrupcion antes del tratamiento de " + this.paciente.getNombre() + ".")
+            Retornar
+        FinIntentar
+
+        enfermero = this.simulacion.asignarEnfermeroDisponible(this.paciente)
+        Si enfermero == Nulo Entonces
+            Retornar
+        FinSi
+
+        enfermero.darTratamiento(this.paciente)
+        this.simulacion.registrarEvento(
+            "Enfermero " + enfermero.getNombre() + " (" + enfermero.getEspecialidad()
+            + ") inicia tratamiento de " + this.paciente.getNombre()
+            + " [" + enfermero.getNoPacientes() + "/" + Enfermero.CAPACIDAD_MAXIMA_PACIENTES + " activos].")
+
+        Intentar
+            duracion = 13000 + random.siguienteEntero(2500)
+            dormirHilo(duracion)
+        Capturar InterruptedException
+            this.simulacion.liberarEnfermero(enfermero, this.paciente)
+            this.simulacion.registrarInterrupcion(
+                "Interrupcion durante el tratamiento de " + this.paciente.getNombre()
+                + " con " + enfermero.getNombre() + ".")
+            Retornar
+        FinIntentar
+
+        this.simulacion.registrarEvento(
+            "Enfermero " + enfermero.getNombre() + " finaliza tratamiento de "
+            + this.paciente.getNombre() + ".")
+
+        this.paciente.setEstado(Paciente.ESTADO_ATENDIDO)
+        this.simulacion.liberarEnfermero(enfermero, this.paciente)
+        this.simulacion.registrarEvento(this.paciente.getNombre() + " finaliza su atencion.")
+        this.simulacion.registrarPacienteAtendido()
+    FinMetodo
+FinClase

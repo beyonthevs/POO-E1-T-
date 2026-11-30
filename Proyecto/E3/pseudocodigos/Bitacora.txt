@@ -1,0 +1,95 @@
+Clase Bitacora
+    Atributos:
+        Privado nombreHospital: Cadena
+        Privado fechaInicio: Fecha
+        Privado fechaFin: Fecha
+        Privado acontecimientos: Lista de Cadena
+
+    Constructor(nombreHospital: Cadena)
+        this.nombreHospital = nombreHospital
+        this.acontecimientos = nueva Lista()
+    FinConstructor
+
+    Metodo Sincronizado registrarInicio()
+        this.fechaInicio = fechaHoraActual()
+    FinMetodo
+
+    Metodo Sincronizado registrarFin()
+        this.fechaFin = fechaHoraActual()
+    FinMetodo
+
+    Metodo Sincronizado registrarEvento(mensaje: Cadena): Cadena
+        hora = formatearHora(fechaHoraActual(), "HH:mm:ss")
+        linea = "[" + hora + "] " + mensaje
+        agregar(this.acontecimientos, linea)
+        Retornar linea
+    FinMetodo
+
+    Metodo Sincronizado guardarArchivo(rutaCarpeta: Cadena, pacientes: Lista de Paciente): Archivo Lanza IOException
+        carpeta = nuevo Archivo(rutaCarpeta)
+        Si NO existe(carpeta) Entonces
+            Si NO crearDirectorios(carpeta) Entonces
+                Lanzar nueva IOException("No se pudo crear el directorio: " + rutaCarpeta)
+            FinSi
+        FinSi
+
+        base = "bitacora_" + formatearFecha(this.fechaFin, "yyyyMMdd_HHmmss")
+        archivo = nuevo Archivo(carpeta, base + ".txt")
+
+        consecutivo = 1
+        Mientras existe(archivo) Hacer
+            archivo = nuevo Archivo(carpeta, base + "_" + consecutivo + ".txt")
+            consecutivo = consecutivo + 1
+        FinMientras
+
+        fw = Nulo
+        Intentar
+            fw = nuevo EscritorArchivo(archivo)
+            fw.escribir("BITACORA DE SIMULACION HOSPITALARIA\n")
+            fw.escribir("Hospital: " + this.nombreHospital + "\n")
+            fw.escribir("Inicio: " + formatearFecha(this.fechaInicio, "dd/MM/yyyy HH:mm:ss") + "\n")
+            fw.escribir("Finalizacion: " + formatearFecha(this.fechaFin, "dd/MM/yyyy HH:mm:ss") + "\n\n")
+
+            fw.escribir("ACONTECIMIENTOS REGISTRADOS:\n")
+            Para i Desde 0 Hasta longitud(this.acontecimientos) - 1 Hacer
+                fw.escribir(this.acontecimientos[i] + "\n")
+            FinPara
+
+            fw.escribir("\nRESUMEN DE PACIENTES ATENDIDOS:\n")
+            totalAtendidos = 0
+            Para i Desde 0 Hasta longitud(pacientes) - 1 Hacer
+                p = pacientes[i]
+                Si p.getMedicoAsignado() != Nulo Entonces
+                    nomMed = p.getMedicoAsignado().getNombre()
+                SiNo
+                    nomMed = "Ninguno"
+                FinSi
+                Si p.getEnfermeroAsignado() != Nulo Entonces
+                    nomEnf = p.getEnfermeroAsignado().getNombre()
+                SiNo
+                    nomEnf = "No requirio tratamiento"
+                FinSi
+                fw.escribir("- " + p.getNombre()
+                    + " | " + p.getTipoPaciente()
+                    + " (" + p.getEspecialidadAtencion() + ")"
+                    + " | Medico: " + nomMed
+                    + " | Enfermero: " + nomEnf
+                    + " | Estado: " + p.getEstado() + "\n")
+                Si p.estaAtendido() Entonces
+                    totalAtendidos = totalAtendidos + 1
+                FinSi
+            FinPara
+            fw.escribir("Total de pacientes atendidos: " + totalAtendidos + "/" + longitud(pacientes) + "\n")
+        Finalmente
+            Si fw != Nulo Entonces
+                Intentar
+                    fw.cerrar()
+                Capturar IOException
+                    ImprimirError("Error al cerrar el archivo.")
+                FinIntentar
+            FinSi
+        FinIntentar
+
+        Retornar archivo
+    FinMetodo
+FinClase

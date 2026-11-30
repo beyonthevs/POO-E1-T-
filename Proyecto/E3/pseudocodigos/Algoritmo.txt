@@ -1,0 +1,61 @@
+ALGORITMO GENERAL DEL SIMULADOR DE SISTEMA HOSPITALARIO AUTONOMO (ETAPA 3)
+
+1. Inicio de la aplicacion y armado del patron MVC:
+   1.1. La clase Main crea la instancia del Modelo (SimulacionHospitalaria) con el nombre del hospital.
+   1.2. Se crea la Vista (VentanaHospital) mostrando el encabezado del hospital, un area de texto no editable dentro de un panel con desplazamiento, las etiquetas de estado/progreso y dos botones:
+        - "Iniciar simulacion" (habilitado).
+        - "Generar bitacora" (deshabilitado).
+   1.3. Se crea el Controlador (ControladorHospital), que se registra como escucha del Modelo (EscuchaSimulacion) y como ActionListener de ambos botones de la Vista.
+   1.4. Se hace visible la ventana principal y la aplicacion queda esperando la accion del usuario.
+
+2. Inicio de la simulacion (al presionar "Iniciar simulacion"):
+   2.1. VentanaHospital dispara el evento con comando "INICIAR" hacia ControladorHospital.
+   2.2. ControladorHospital invoca modelo.iniciar() dentro de un bloque try-catch:
+        - Si ya existe una simulacion en ejecucion, el Modelo lanza SimulacionException y el Controlador muestra un mensaje de error con JOptionPane sin alterar la ventana.
+        - Si no hay simulacion activa, el Modelo marca la simulacion como en ejecucion, lanza un hilo secundario (para no bloquear la interfaz grafica) y el Controlador limpia el area de eventos, deshabilita ambos botones y actualiza el estado a "Simulacion en ejecucion...".
+
+3. Preparacion del escenario hospitalario (en el hilo de simulacion):
+   3.1. Se crean nuevas instancias de Sistema y Bitacora y se registra la fecha y hora de inicio.
+   3.2. Se registran los 4 medicos (1 MedicoGeneral y 3 MedicoEspecialista), los 4 enfermeros (1 JefeEnfermeria de Medicina General y 3 EnfermeroEspecialista) y los 12 pacientes (4 PacienteGeneral y 8 PacienteEspecialidad, unos con tratamiento y otros sin tratamiento).
+   3.3. Se informa en la bitacora y en la vista el conteo del personal y pacientes registrados (incluyendo el catalogo polimorfico AtencionMedica).
+   3.4. Se asigna cada paciente a un medico de su misma especialidad mediante Sistema.asignarPaciente(paciente, medico), capturando EspecialidadIncompatibleException o CapacidadMaximaException (limite de 10 pacientes por medico) si ocurrieran.
+   3.5. El JefeEnfermeria coordina la guardia matutina de los enfermeros especialistas.
+
+4. Ejecucion concurrente de consultas, tratamientos y supervision:
+   4.1. Por cada medico registrado se inicia un hilo independiente (TareaConsulta), permitiendo que los 4 medicos den consulta al mismo tiempo.
+   4.2. Se inicia un hilo de supervision para que el JefeEnfermeria revise la carga de pacientes de todos los enfermeros en dos rondas durante la jornada.
+   4.3. Dentro de cada hilo TareaConsulta, el medico atiende a sus pacientes asignados de uno en uno:
+        - Hace una breve pausa previa (600 a 1200 ms).
+        - El paciente solicita consulta de forma polimorfica (paciente.solicitarConsulta(medico)), lo cual valida el tipo/especialidad y cambia su estado a EN CONSULTA.
+        - Se registra el inicio de consulta y se simula su duracion con Thread.sleep (2000 a 2800 ms).
+        - Al concluir, el medico libera el consultorio y se registra el fin de la consulta.
+        - Si el paciente NO requiere tratamiento, su estado pasa a ATENDIDO, se incrementa el contador de pacientes atendidos y se actualiza el progreso en la vista.
+        - Si el paciente SI requiere tratamiento, su estado pasa a ESPERANDO TRATAMIENTO y se lanza un nuevo hilo TareaTratamiento (garantizando que nunca este en consulta y tratamiento a la vez).
+   4.4. Dentro de cada hilo TareaTratamiento:
+        - Se simula una pausa breve de traslado (700 a 1200 ms).
+        - Se solicita un enfermero disponible de la misma especialidad en el metodo sincronizado asignarEnfermeroDisponible(paciente):
+          * Si el enfermero tiene menos de 3 pacientes activos, se asigna el paciente y comienza el tratamiento (permitiendo hasta 3 tratamientos simultaneos por enfermero).
+          * Si el enfermero ya atiende a 3 pacientes simultaneos, se lanza y captura CapacidadMaximaException, se registra el aviso de capacidad y el hilo espera mediante wait() hasta que se libere un lugar.
+        - Una vez asignado, se aplica el tratamiento (estado EN TRATAMIENTO), se registra el inicio y se simula la duracion con Thread.sleep (13000 a 15500 ms).
+        - Al terminar, se registra la finalizacion, el paciente pasa a estado ATENDIDO, se libera su lugar en el enfermero y se despierta a los hilos en espera mediante notifyAll().
+        - Se incrementa el contador de pacientes atendidos y se actualiza la barra de progreso en la vista.
+   4.5. Cada acontecimiento se guarda primero de forma sincronizada en Bitacora (con su hora exacta) y despues se envia al Controlador, que actualiza el area de texto en el hilo grafico de Swing.
+   4.6. Si algun hilo sufre una interrupcion (InterruptedException), libera los recursos que ocupaba, registra el error y marca la simulacion como interrumpida para que no se marque como finalizada satisfactoriamente.
+
+5. Coordinacion de cierre de la simulacion:
+   5.1. El hilo principal de la simulacion espera con join() a que concluyan todos los hilos de medicos (con lo cual ya no se crearan nuevos tratamientos).
+   5.2. Despues espera con join() a que concluyan todos los hilos de tratamiento y el hilo de supervision.
+   5.3. Si no hubo interrupciones:
+        - Se registran los mensajes finales ("Todos los pacientes han sido atendidos." y "Simulacion finalizada.") y la fecha/hora de finalizacion en Bitacora.
+        - Se marca la simulacion como finalizada satisfactoriamente.
+        - El Controlador actualiza el estado a "Simulacion finalizada" y habilita ambos botones ("Generar bitacora" y "Iniciar simulacion" por si se desea correr otra jornada).
+   5.4. Si hubo interrupcion, el Controlador muestra el error con JOptionPane, habilita solo "Iniciar simulacion" y mantiene deshabilitado "Generar bitacora".
+
+6. Generacion de la bitacora (al presionar "Generar bitacora"):
+   6.1. VentanaHospital dispara el evento con comando "BITACORA" hacia ControladorHospital.
+   6.2. ControladorHospital llama a modelo.generarBitacora("test/bitacoras") dentro de try-catch:
+        - Si la simulacion no finalizo satisfactoriamente, se lanza SimulacionException y se notifica con JOptionPane de error.
+        - Si finalizo correctamente, Bitacora crea el directorio si no existe, construye un nombre unico con fecha y hora (bitacora_yyyyMMdd_HHmmss.txt), escribe el encabezado, fechas de inicio y fin, todos los acontecimientos en el orden registrado y el resumen final de los 12 pacientes atendidos.
+        - En el bloque finally se garantiza el cierre del archivo (FileWriter).
+        - Si ocurre un fallo de escritura o creacion, se captura IOException y se avisa al usuario con JOptionPane de error.
+        - Si todo sale bien, se muestra un JOptionPane informativo con la ruta del archivo .txt generado.

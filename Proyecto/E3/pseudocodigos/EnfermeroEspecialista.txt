@@ -1,0 +1,32 @@
+Clase EnfermeroEspecialista HeredaDe Enfermero
+    Atributos:
+        Privado areaProcedimientos: Cadena
+
+    Constructor(nombre: Cadena, cedula: Cadena, especialidad: Cadena, areaProcedimientos: Cadena)
+        LlamarConstructorPadre(nombre, cedula, especialidad)
+        Si areaProcedimientos == Nulo O esVacio(eliminarEspacios(areaProcedimientos)) Entonces
+            this.areaProcedimientos = "Sin asignar"
+        SiNo
+            this.areaProcedimientos = eliminarEspacios(areaProcedimientos)
+        FinSi
+    FinConstructor
+
+    Metodo administrarMedicamentoControlado(paciente: Paciente, medicamento: Cadena, dosis: Cadena): Booleano
+        Si paciente == Nulo O getPacienteAsignado(paciente) == Nulo Entonces
+            Retornar Falso
+        FinSi
+        Si medicamento == Nulo O esVacio(eliminarEspacios(medicamento)) O dosis == Nulo O esVacio(eliminarEspacios(dosis)) Entonces
+            Retornar Falso
+        FinSi
+        paciente.setEstado(Paciente.ESTADO_EN_TRATAMIENTO)
+        Retornar Verdadero
+    FinMetodo
+
+    Metodo getAreaProcedimientos(): Cadena
+        Retornar this.areaProcedimientos
+    FinMetodo
+
+    Metodo getDescripcionAtencion(): Cadena
+        Retornar "Enfermeria Especializada en " + getEspecialidad() + " - Area: " + this.areaProcedimientos
+    FinMetodo
+FinClase

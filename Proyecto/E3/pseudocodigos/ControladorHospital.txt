@@ -1,0 +1,70 @@
+Clase ControladorHospital Implementa EscuchaSimulacion, ActionListener
+    Constante Privado RUTA_BITACORAS = "test/bitacoras"
+
+    Atributos:
+        Privado modelo: SimulacionHospitalaria
+        Privado vista: VentanaHospital
+
+    Constructor(modelo: SimulacionHospitalaria, vista: VentanaHospital)
+        this.modelo = modelo
+        this.vista = vista
+        this.modelo.setEscucha(this)
+        this.vista.setControlador(this)
+    FinConstructor
+
+    Metodo actionPerformed(e: ActionEvent)
+        comando = e.getActionCommand()
+        Si comando == "INICIAR" Entonces
+            iniciarSimulacion()
+        SiNo
+            Si comando == "BITACORA" Entonces
+                generarBitacora()
+            FinSi
+        FinSi
+    FinMetodo
+
+    Metodo iniciarSimulacion()
+        Intentar
+            this.modelo.iniciar()
+            this.vista.limpiarEventos()
+            this.vista.setBotonesHabilitados(Falso, Falso)
+            this.vista.actualizarEstado("Simulacion en ejecucion...")
+        Capturar SimulacionException e
+            this.vista.mostrarError(e.getMensaje())
+        FinIntentar
+    FinMetodo
+
+    Metodo generarBitacora()
+        Intentar
+            archivo = this.modelo.generarBitacora(RUTA_BITACORAS)
+            this.vista.mostrarInformacion("Bitacora generada correctamente:\n" + archivo.getRuta())
+        Capturar SimulacionException e
+            this.vista.mostrarError(e.getMensaje())
+        Capturar IOException e
+            this.vista.mostrarError("Error al crear o escribir la bitacora: " + e.getMensaje())
+        FinIntentar
+    FinMetodo
+
+    Metodo onEvento(mensaje: Cadena)
+        EncolarEnHiloGraficoSwing:
+            vista.agregarEvento(mensaje)
+    FinMetodo
+
+    Metodo onProgreso(atendidos: Entero, total: Entero)
+        EncolarEnHiloGraficoSwing:
+            vista.actualizarProgreso(atendidos, total)
+    FinMetodo
+
+    Metodo onFinalizada()
+        EncolarEnHiloGraficoSwing:
+            vista.actualizarEstado("Simulacion finalizada")
+            vista.setBotonesHabilitados(Verdadero, Verdadero)
+    FinMetodo
+
+    Metodo onError(mensaje: Cadena)
+        EncolarEnHiloGraficoSwing:
+            vista.actualizarEstado("Simulacion interrumpida")
+            vista.setBotonesHabilitados(Verdadero, Falso)
+            vista.mostrarError(mensaje)
+    FinMetodo
+FinClase

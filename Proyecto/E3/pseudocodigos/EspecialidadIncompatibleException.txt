@@ -1,0 +1,5 @@
+Clase EspecialidadIncompatibleException HeredaDe Exception
+    Constructor(mensaje: Cadena)
+        LlamarConstructorPadre(mensaje)
+    FinConstructor
+FinClase

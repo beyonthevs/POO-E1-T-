@@ -1,0 +1,125 @@
+ClaseAbstracta Enfermero Implementa AtencionMedica
+    Constante Publico CAPACIDAD_MAXIMA_PACIENTES = 3
+
+    Atributos:
+        Privado Final nombre: Cadena
+        Privado Final cedula: Cadena
+        Privado Final especialidad: Cadena
+        Privado pacientes: Lista de Paciente
+
+    Constructor(nombre: Cadena, cedula: Cadena, especialidad: Cadena)
+        Si nombre == Nulo O esVacio(eliminarEspacios(nombre)) Entonces
+            this.nombre = "Sin nombre"
+        SiNo
+            this.nombre = eliminarEspacios(nombre)
+        FinSi
+
+        Si cedula == Nulo O esVacio(eliminarEspacios(cedula)) Entonces
+            this.cedula = "Sin cedula"
+        SiNo
+            this.cedula = eliminarEspacios(cedula)
+        FinSi
+
+        Si especialidad == Nulo O esVacio(eliminarEspacios(especialidad)) Entonces
+            this.especialidad = "General"
+        SiNo
+            this.especialidad = eliminarEspacios(especialidad)
+        FinSi
+
+        this.pacientes = nueva Lista()
+    FinConstructor
+
+    Metodo registroEnSistema(sistema: Sistema): Booleano
+        Si sistema == Nulo Entonces
+            Retornar Falso
+        FinSi
+        Retornar sistema.registroEnfermero(this)
+    FinMetodo
+
+    Metodo Sincronizado darTratamiento(paciente: Paciente): Booleano
+        Si paciente == Nulo O getPacienteAsignado(paciente) == Nulo Entonces
+            Retornar Falso
+        FinSi
+        Si paciente.estaEnConsulta() Entonces
+            Retornar Falso
+        FinSi
+        paciente.setEstado(Paciente.ESTADO_EN_TRATAMIENTO)
+        Retornar Verdadero
+    FinMetodo
+
+    Metodo Sincronizado verListaPacientes(): Cadena
+        Si estaVacia(this.pacientes) Entonces
+            Retornar ""
+        FinSi
+
+        copia = nueva Lista(this.pacientes)
+        Para i Desde 0 Hasta longitud(copia) - 2 Hacer
+            Para j Desde 0 Hasta longitud(copia) - 2 - i Hacer
+                Si compararIgnorandoMayusculas(copia[j].getNombre(), copia[j + 1].getNombre()) < 0 Entonces
+                    temp = copia[j]
+                    copia[j] = copia[j + 1]
+                    copia[j + 1] = temp
+                FinSi
+            FinPara
+        FinPara
+
+        resultado = ""
+        Para i Desde 0 Hasta longitud(copia) - 1 Hacer
+            resultado = resultado + copia[i].getNombre() + " - " + copia[i].getEspecialidadAtencion()
+            Si i < longitud(copia) - 1 Entonces
+                resultado = resultado + "\n"
+            FinSi
+        FinPara
+        Retornar resultado
+    FinMetodo
+
+    Metodo Sincronizado agregarPaciente(paciente: Paciente) Lanza EspecialidadIncompatibleException, CapacidadMaximaException
+        Si paciente == Nulo Entonces
+            Retornar
+        FinSi
+        Si NO igualIgnorandoMayusculas(this.especialidad, paciente.getEspecialidadAtencion()) Entonces
+            Lanzar nueva EspecialidadIncompatibleException(
+                "El enfermero " + this.nombre + " (" + this.especialidad
+                + ") no puede atender al paciente " + paciente.getNombre()
+                + " (" + paciente.getEspecialidadAtencion() + ").")
+        FinSi
+        Si longitud(this.pacientes) >= CAPACIDAD_MAXIMA_PACIENTES Entonces
+            Lanzar nueva CapacidadMaximaException(
+                "El enfermero " + this.nombre + " ya atiende a "
+                + CAPACIDAD_MAXIMA_PACIENTES + " pacientes simultaneos.")
+        FinSi
+        Si getPacienteAsignado(paciente) == Nulo Entonces
+            agregar(this.pacientes, paciente)
+            paciente.setEnfermeroAsignado(this)
+        FinSi
+    FinMetodo
+
+    Metodo Sincronizado liberarPaciente(paciente: Paciente)
+        Si paciente != Nulo Entonces
+            eliminar(this.pacientes, paciente)
+        FinSi
+    FinMetodo
+
+    Metodo Sincronizado getPacienteAsignado(paciente: Paciente): Paciente
+        Si paciente != Nulo Y contiene(this.pacientes, paciente) Entonces
+            Retornar paciente
+        FinSi
+        Retornar Nulo
+    FinMetodo
+
+    Metodo getNombre(): Cadena
+        Retornar this.nombre
+    FinMetodo
+
+    Metodo getCedula(): Cadena
+        Retornar this.cedula
+    FinMetodo
+
+    Metodo getEspecialidad(): Cadena
+        Retornar this.especialidad
+    FinMetodo
+
+    Metodo Sincronizado getNoPacientes(): Entero
+        Retornar longitud(this.pacientes)
+    FinMetodo
+FinClase

@@ -1,0 +1,6 @@
+Interfaz EscuchaSimulacion
+    Metodo onEvento(mensaje: Cadena)
+    Metodo onProgreso(atendidos: Entero, total: Entero)
+    Metodo onFinalizada()
+    Metodo onError(mensaje: Cadena)
+FinInterfaz

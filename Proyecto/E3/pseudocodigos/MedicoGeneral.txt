@@ -1,0 +1,49 @@
+Clase MedicoGeneral HeredaDe Medico
+    Atributos:
+        Privado numeroConsultorio: Entero
+
+    Constructor(nombre: Cadena, cedula: Cadena, numeroConsultorio: Entero)
+        LlamarConstructorPadre(nombre, cedula, "General")
+        Si numeroConsultorio <= 0 Entonces
+            this.numeroConsultorio = 1
+        SiNo
+            this.numeroConsultorio = numeroConsultorio
+        FinSi
+    FinConstructor
+
+    Metodo Sincronizado darConsulta(paciente: Paciente): Booleano
+        Si paciente == Nulo O getPacienteEnConsulta() != Nulo Entonces
+            Retornar Falso
+        FinSi
+        Si getPacienteAsignado(paciente) == Nulo O NO (paciente EsInstanciaDe PacienteGeneral) Entonces
+            Retornar Falso
+        FinSi
+        Si NO paciente.estaPendiente() Entonces
+            Retornar Falso
+        FinSi
+        setPacienteEnConsulta(paciente)
+        paciente.setEstado(Paciente.ESTADO_EN_CONSULTA)
+        Retornar Verdadero
+    FinMetodo
+
+    Metodo expedirCertificadoSalud(paciente: PacienteGeneral): Cadena
+        Si paciente == Nulo Entonces
+            Retornar ""
+        FinSi
+        Retornar "Certificado de salud expedido por " + getNombre() + " para " + paciente.getNombre() + " (Clinica: " + paciente.getClinicaProcedencia() + ")"
+    FinMetodo
+
+    Metodo getNumeroConsultorio(): Entero
+        Retornar this.numeroConsultorio
+    FinMetodo
+
+    Metodo setNumeroConsultorio(numeroConsultorio: Entero)
+        Si numeroConsultorio > 0 Entonces
+            this.numeroConsultorio = numeroConsultorio
+        FinSi
+    FinMetodo
+
+    Metodo getDescripcionAtencion(): Cadena
+        Retornar "Medicina General - Consultorio " + this.numeroConsultorio
+    FinMetodo
+FinClase

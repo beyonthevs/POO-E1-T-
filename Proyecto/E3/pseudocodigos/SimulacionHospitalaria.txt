@@ -1,0 +1,258 @@
+Clase SimulacionHospitalaria Implementa Runnable
+    Atributos:
+        Privado sistema: Sistema
+        Privado bitacora: Bitacora
+        Privado escucha: EscuchaSimulacion
+        Privado enEjecucion: Booleano
+        Privado finalizadaSatisfactoriamente: Booleano
+        Privado interrumpida: Booleano
+        Privado pacientesAtendidos: Entero
+        Privado totalPacientes: Entero
+        Privado hilosTratamiento: Lista de Hilo
+
+    Constructor(nombreHospital: Cadena)
+        this.sistema = nuevo Sistema(nombreHospital)
+        this.bitacora = nueva Bitacora(this.sistema.getNombreHospital())
+        this.enEjecucion = Falso
+        this.finalizadaSatisfactoriamente = Falso
+        this.interrumpida = Falso
+        this.pacientesAtendidos = 0
+        this.totalPacientes = 0
+        this.hilosTratamiento = nueva Lista()
+    FinConstructor
+
+    Metodo setEscucha(escucha: EscuchaSimulacion)
+        this.escucha = escucha
+    FinMetodo
+
+    Metodo getNombreHospital(): Cadena
+        Retornar this.sistema.getNombreHospital()
+    FinMetodo
+
+    Metodo Sincronizado estaInterrumpida(): Booleano
+        Retornar this.interrumpida
+    FinMetodo
+
+    Metodo Sincronizado iniciar() Lanza SimulacionException
+        Si this.enEjecucion Entonces
+            Lanzar nueva SimulacionException("Ya existe una simulacion en ejecucion.")
+        FinSi
+
+        this.enEjecucion = Verdadero
+        this.finalizadaSatisfactoriamente = Falso
+        this.interrumpida = Falso
+        this.pacientesAtendidos = 0
+        this.hilosTratamiento = nueva Lista()
+
+        nuevo Hilo(this).iniciar()
+    FinMetodo
+
+    Metodo run()
+        this.sistema = nuevo Sistema(this.sistema.getNombreHospital())
+        this.bitacora = nueva Bitacora(this.sistema.getNombreHospital())
+        this.bitacora.registrarInicio()
+
+        registrarEvento("Iniciando simulacion hospitalaria...")
+
+        jefeEnfermeria = cargarDatosHospital()
+        this.totalPacientes = this.sistema.getNoPacientes()
+        notificarProgreso(0, this.totalPacientes)
+
+        registrarEvento(this.sistema.getNoMedicos() + " medicos registrados.")
+        registrarEvento(this.sistema.getNoEnfermeros() + " enfermeros registrados.")
+        registrarEvento(this.sistema.getNoPacientes() + " pacientes registrados.")
+        registrarEvento("Personal de atencion medica activo: " + longitud(this.sistema.getPersonalAtencion()) + ".")
+
+        asignarPacientesAMedicos()
+
+        enfermeros = this.sistema.getEnfermeros()
+        Para i Desde 0 Hasta longitud(enfermeros) - 1 Hacer
+            e = enfermeros[i]
+            Si e != jefeEnfermeria Entonces
+                registrarEvento(jefeEnfermeria.coordinarGuardia(e, "Matutino"))
+            FinSi
+        FinPara
+
+        medicos = this.sistema.getMedicos()
+        hilosMedicos = nueva Lista()
+        Para i Desde 0 Hasta longitud(medicos) - 1 Hacer
+            hiloMedico = nuevo Hilo(nueva TareaConsulta(medicos[i], this))
+            agregar(hilosMedicos, hiloMedico)
+            hiloMedico.iniciar()
+        FinPara
+
+        hiloSupervision = crearHiloSupervision(jefeEnfermeria)
+        hiloSupervision.iniciar()
+
+        Intentar
+            Para i Desde 0 Hasta longitud(hilosMedicos) - 1 Hacer
+                hilosMedicos[i].esperarFin()
+            FinPara
+
+            Para i Desde 0 Hasta longitud(this.hilosTratamiento) - 1 Hacer
+                this.hilosTratamiento[i].esperarFin()
+            FinPara
+
+            hiloSupervision.esperarFin()
+        Capturar InterruptedException
+            registrarInterrupcion("El hilo coordinador de la simulacion fue interrumpido.")
+        FinIntentar
+
+        Si NO estaInterrumpida() Entonces
+            registrarEvento("Todos los pacientes han sido atendidos.")
+            registrarEvento("Simulacion finalizada.")
+            this.bitacora.registrarFin()
+            BloqueSincronizado(this)
+                this.finalizadaSatisfactoriamente = Verdadero
+                this.enEjecucion = Falso
+            FinBloqueSincronizado
+            Si this.escucha != Nulo Entonces
+                this.escucha.onFinalizada()
+            FinSi
+        SiNo
+            BloqueSincronizado(this)
+                this.finalizadaSatisfactoriamente = Falso
+                this.enEjecucion = Falso
+            FinBloqueSincronizado
+            Si this.escucha != Nulo Entonces
+                this.escucha.onError("La simulacion fue interrumpida y no finalizo correctamente.")
+            FinSi
+        FinSi
+    FinMetodo
+
+    Metodo Privado cargarDatosHospital(): JefeEnfermeria
+        Registrar 4 medicos (1 MedicoGeneral y 3 MedicoEspecialista: Cardiologia, Pediatria, Traumatologia)
+        Registrar 4 enfermeros (1 JefeEnfermeria en General y 3 EnfermeroEspecialista en Cardiologia, Pediatria, Traumatologia)
+        Registrar 12 pacientes (4 PacienteGeneral que requieren tratamiento y 8 PacienteEspecialidad, algunos con tratamiento y otros sin tratamiento)
+        Retornar jefeEnfermeria
+    FinMetodo
+
+    Metodo Privado asignarPacientesAMedicos()
+        pacientes = this.sistema.getPacientes()
+        medicos = this.sistema.getMedicos()
+
+        Para i Desde 0 Hasta longitud(pacientes) - 1 Hacer
+            paciente = pacientes[i]
+            asignado = Falso
+
+            Para j Desde 0 Hasta longitud(medicos) - 1 Hacer
+                medico = medicos[j]
+                Si igualIgnorandoMayusculas(medico.getEspecialidad(), paciente.getEspecialidadAtencion()) Entonces
+                    Intentar
+                        this.sistema.asignarPaciente(paciente, medico)
+                        registrarEvento("Paciente " + paciente.getNombre() + " asignado al Medico " + medico.getNombre() + " (" + medico.getEspecialidad() + ").")
+                        asignado = Verdadero
+                        Romper
+                    Capturar EspecialidadIncompatibleException e
+                        registrarEvento("Aviso de especialidad: " + e.getMensaje())
+                    Capturar CapacidadMaximaException e
+                        registrarEvento("Aviso de capacidad: " + e.getMensaje())
+                    FinIntentar
+                FinSi
+            FinPara
+
+            Si NO asignado Entonces
+                registrarEvento("No se encontro medico disponible para " + paciente.getNombre() + ".")
+            FinSi
+        FinPara
+    FinMetodo
+
+    Metodo Privado crearHiloSupervision(jefe: JefeEnfermeria): Hilo
+        Retornar nuevo Hilo con tarea:
+            Intentar
+                dormirHilo(11000)
+                Si NO estaInterrumpida() Entonces
+                    registrarEvento(jefe.supervisarPersonal(sistema.getEnfermeros()))
+                FinSi
+                dormirHilo(12000)
+                Si NO estaInterrumpida() Entonces
+                    registrarEvento(jefe.supervisarPersonal(sistema.getEnfermeros()))
+                FinSi
+            Capturar InterruptedException
+                registrarInterrupcion("La supervision de enfermeria fue interrumpida.")
+            FinIntentar
+    FinMetodo
+
+    Metodo Sincronizado lanzarTratamiento(paciente: Paciente)
+        hiloTratamiento = nuevo Hilo(nueva TareaTratamiento(paciente, this))
+        agregar(this.hilosTratamiento, hiloTratamiento)
+        hiloTratamiento.iniciar()
+    FinMetodo
+
+    Metodo Sincronizado asignarEnfermeroDisponible(paciente: Paciente): Enfermero
+        avisoRegistrado = Falso
+
+        Mientras NO this.interrumpida Hacer
+            enfermeros = this.sistema.getEnfermeros()
+            ultimoAvisoCapacidad = Nulo
+
+            Para i Desde 0 Hasta longitud(enfermeros) - 1 Hacer
+                enf = enfermeros[i]
+                Si igualIgnorandoMayusculas(enf.getEspecialidad(), paciente.getEspecialidadAtencion()) Entonces
+                    Intentar
+                        this.sistema.asignarPaciente(paciente, enf)
+                        Retornar enf
+                    Capturar EspecialidadIncompatibleException e
+                        registrarEvento("Aviso de especialidad: " + e.getMensaje())
+                    Capturar CapacidadMaximaException e
+                        ultimoAvisoCapacidad = e.getMensaje()
+                    FinIntentar
+                FinSi
+            FinPara
+
+            Si ultimoAvisoCapacidad == Nulo Entonces
+                registrarEvento("No hay enfermero compatible para " + paciente.getNombre() + ".")
+                Retornar Nulo
+            FinSi
+
+            Si NO avisoRegistrado Entonces
+                registrarEvento("Aviso de capacidad: " + ultimoAvisoCapacidad + " " + paciente.getNombre() + " espera un lugar disponible.")
+                avisoRegistrado = Verdadero
+            FinSi
+
+            Intentar
+                esperarNotificacion()
+            Capturar InterruptedException
+                registrarInterrupcion("Interrupcion mientras " + paciente.getNombre() + " esperaba enfermero.")
+                Retornar Nulo
+            FinIntentar
+        FinMientras
+        Retornar Nulo
+    FinMetodo
+
+    Metodo Sincronizado liberarEnfermero(enfermero: Enfermero, paciente: Paciente)
+        enfermero.liberarPaciente(paciente)
+        notificarATodos()
+    FinMetodo
+
+    Metodo Sincronizado registrarEvento(mensaje: Cadena)
+        linea = this.bitacora.registrarEvento(mensaje)
+        Si this.escucha != Nulo Entonces
+            this.escucha.onEvento(linea)
+        FinSi
+    FinMetodo
+
+    Metodo Sincronizado registrarInterrupcion(mensaje: Cadena)
+        this.interrumpida = Verdadero
+        registrarEvento("ERROR: " + mensaje)
+    FinMetodo
+
+    Metodo Sincronizado registrarPacienteAtendido()
+        this.pacientesAtendidos = this.pacientesAtendidos + 1
+        notificarProgreso(this.pacientesAtendidos, this.totalPacientes)
+    FinMetodo
+
+    Metodo Privado notificarProgreso(atendidos: Entero, total: Entero)
+        Si this.escucha != Nulo Entonces
+            this.escucha.onProgreso(atendidos, total)
+        FinSi
+    FinMetodo
+
+    Metodo Sincronizado generarBitacora(rutaCarpeta: Cadena): Archivo Lanza SimulacionException, IOException
+        Si NO this.finalizadaSatisfactoriamente Entonces
+            Lanzar nueva SimulacionException(
+                "No se puede generar la bitacora porque la simulacion no ha finalizado satisfactoriamente.")
+        FinSi
+        Retornar this.bitacora.guardarArchivo(rutaCarpeta, this.sistema.getPacientes())
+    FinMetodo
+FinClase

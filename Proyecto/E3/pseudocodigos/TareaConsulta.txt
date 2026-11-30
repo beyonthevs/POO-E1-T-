@@ -1,0 +1,72 @@
+Clase TareaConsulta Implementa Runnable
+    Atributos:
+        Privado medico: Medico
+        Privado simulacion: SimulacionHospitalaria
+        Privado random: Random
+
+    Constructor(medico: Medico, simulacion: SimulacionHospitalaria)
+        this.medico = medico
+        this.simulacion = simulacion
+        this.random = nuevo Random()
+    FinConstructor
+
+    Metodo run()
+        lista = this.medico.getPacientes()
+
+        Para i Desde 0 Hasta longitud(lista) - 1 Hacer
+            Si this.simulacion.estaInterrumpida() Entonces
+                Romper
+            FinSi
+
+            paciente = lista[i]
+
+            Intentar
+                esperaInicio = 600 + random.siguienteEntero(600)
+                dormirHilo(esperaInicio)
+            Capturar InterruptedException
+                this.simulacion.registrarInterrupcion(
+                    "Interrupcion antes de la consulta de " + paciente.getNombre()
+                    + " con " + this.medico.getNombre() + ".")
+                Retornar
+            FinIntentar
+
+            iniciada = paciente.solicitarConsulta(this.medico)
+            Si NO iniciada Entonces
+                Continuar
+            FinSi
+
+            this.simulacion.registrarEvento(
+                "Medico " + this.medico.getNombre() + " (" + this.medico.getEspecialidad()
+                + ") inicia consulta de " + paciente.getNombre() + ".")
+
+            Intentar
+                duracion = 2000 + random.siguienteEntero(800)
+                dormirHilo(duracion)
+            Capturar InterruptedException
+                this.medico.liberarConsulta()
+                this.simulacion.registrarInterrupcion(
+                    "Interrupcion durante la consulta de " + paciente.getNombre()
+                    + " con " + this.medico.getNombre() + ".")
+                Retornar
+            FinIntentar
+
+            this.medico.liberarConsulta()
+            this.simulacion.registrarEvento(
+                "Medico " + this.medico.getNombre() + " finaliza consulta de "
+                + paciente.getNombre() + ".")
+
+            Si paciente.requiereTratamiento() Entonces
+                paciente.setEstado(Paciente.ESTADO_ESPERANDO_TRATAMIENTO)
+                this.simulacion.registrarEvento(
+                    paciente.getNombre() + " requiere tratamiento ("
+                    + paciente.getEspecialidadAtencion() + ").")
+                this.simulacion.lanzarTratamiento(paciente)
+            SiNo
+                paciente.setEstado(Paciente.ESTADO_ATENDIDO)
+                this.simulacion.registrarEvento(
+                    paciente.getNombre() + " finaliza su atencion (sin requerir tratamiento).")
+                this.simulacion.registrarPacienteAtendido()
+            FinSi
+        FinPara
+    FinMetodo
+FinClase

@@ -1,0 +1,8 @@
+Clase Main
+    Metodo Estatico Publico main(args: Arreglo de Cadena)
+        modelo = nueva SimulacionHospitalaria("Sistema Hospitalario UNAM")
+        vista = nueva VentanaHospital(modelo.getNombreHospital())
+        nuevo ControladorHospital(modelo, vista)
+        vista.establecerVisible(Verdadero)
+    FinMetodo
+FinClase

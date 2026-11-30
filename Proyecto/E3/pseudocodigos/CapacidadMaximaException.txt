@@ -1,0 +1,5 @@
+Clase CapacidadMaximaException HeredaDe Exception
+    Constructor(mensaje: Cadena)
+        LlamarConstructorPadre(mensaje)
+    FinConstructor
+FinClase
